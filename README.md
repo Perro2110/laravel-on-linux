@@ -1,161 +1,97 @@
-# Guida all'installazione di Laravel su Linux
+# Laravel on Linux
 
-Questa guida ti mostrerà come installare tutto il necessario per sviluppare con Laravel su un sistema Linux.
+How to install everything you need to develop with [Laravel](https://laravel.com/) on Ubuntu or another Debian-based system.
 
-## Prerequisiti
+You will install PHP 8.2 or later, Composer, Node.js with npm, Apache and MySQL.
 
-Prima di iniziare, assicurati di avere i seguenti strumenti installati sul tuo sistema:
-
-- PHP (versione 8.2 o superiore)
-- Composer
-- Node.js e npm
-
-## Passo 0/1: Installare i prerequisiti
-### Apache2
-```
-sudo apt install apache2
-```
-### MySQL
-```
-sudo apt install mysql-server
-```
-
-### Php
-```
-sudo apt install php-pear php-fpm php-dev php-zip php-curl php-xmlrpc php-gd php-mysql php-mbstring php-xml libapache2-mod-php
-```
-
-### Restart Server 
-per aggiornare la config:
-```
-sudo service apache2 restart
-```
-### Check Apache
-
-Aprendo il web browser e accedendo al seguente url: http://localhost/. 
-Dovreste visualizzare un messaggio in cui dice che funziona.
-
-### Check Php
-
-Eseguendo il seguente comando viene svolto il controllo di funzionamento :
-```
-php -r 'echo "\n\n Your PHP installation is working fine. \n\n";'
-```
-
-
-Verifica l'installazione:
+## 1. Apache, MySQL and PHP
 
 ```bash
-php -v
+sudo apt install apache2
+sudo apt install mysql-server
+sudo apt install php-pear php-fpm php-dev php-zip php-curl php-xmlrpc php-gd php-mysql php-mbstring php-xml libapache2-mod-php
+sudo service apache2 restart
 ```
 
-## Passo 2: Installare Composer
+Check that they work:
+
+- open <http://localhost/>: you should see Apache's welcome page;
+- run `php -v`: you should see the PHP version.
+
+## 2. Composer
 
 ```bash
 curl -sS https://getcomposer.org/installer | php
 sudo mv composer.phar /usr/local/bin/composer
-```
-
-Verifica l'installazione:
-
-```bash
 composer --version
 ```
 
-## Passo 3: Installare Node.js e npm
+## 3. Node.js and npm
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt install -y nodejs
-```
-
-Verifica l'installazione:
-
-```bash
 node -v
 npm -v
 ```
 
-## Passo 4: Installare Laravel
-
-Ora che abbiamo tutti i prerequisiti, possiamo installare Laravel:
+## 4. The Laravel installer
 
 ```bash
 composer global require laravel/installer
 ```
 
-Aggiungi il percorso di Composer al tuo PATH. 
-
-Controlla attraverso il seguente comando dove sono stati inseriti gli eseguibili di Composer. 
+Find out where Composer puts its executables:
 
 ```bash
 composer global config bin-dir --absolute
 ```
 
-Ad esempio (Utilizzando Ubuntu 24.04) la mia è:
-
-```
-/home/fabrizio/.config/composer/vendor/bin
-```
-
-Aggiungi questa linea al tuo file `.bashrc` o `.zshrc` in base alla destinazione che ti è stata mostrata in precedenza:
+On Ubuntu 24.04 it is `~/.config/composer/vendor/bin`. Add that folder to your `PATH` in `~/.bashrc` or `~/.zshrc`:
 
 ```bash
 export PATH="$PATH:$HOME/.config/composer/vendor/bin"
 ```
 
-Ricarica il file di configurazione della shell:
+Then reload the file:
 
 ```bash
-source ~/.bashrc  # o source ~/.zshrc se usi Zsh
+source ~/.bashrc    # or: source ~/.zshrc
 ```
 
-## Passo 5: Creare un nuovo progetto Laravel
-
-Per creare un nuovo progetto Laravel, esegui:
+## 5. Create a project
 
 ```bash
-laravel new nome-progetto
+laravel new project-name
 ```
 
-Oppure, se preferisci usare Composer direttamente:
+Or with Composer alone:
 
 ```bash
-composer create-project --prefer-dist laravel/laravel nome-progetto
+composer create-project --prefer-dist laravel/laravel project-name
 ```
 
-## Passo 6: Avviare il server di sviluppo
-
-Naviga nella directory del tuo progetto e avvia il server di sviluppo:
+## 6. Start the development server
 
 ```bash
-cd nome-progetto
+cd project-name
 php artisan serve
 ```
 
-Ora puoi accedere alla tua applicazione Laravel all'indirizzo `http://localhost:8000`.
+The application is now at <http://localhost:8000>.
 
----
+## Starting from an existing project
 
-In caso di progetto gia esistente entrare nella cartela di tale progetto da terminale,
-a seguire
+From the project folder:
 
 ```bash
-composer install 
-```
-```bash
-cp .env.example .env 
-```
-```bash
+composer install
+cp .env.example .env
 php artisan key:generate
 ```
-modificare credenziali in file .env inserendo nome utente e password di Db
+
+Write the database user and password in `.env`, then create the tables:
 
 ```bash
-php artisan migrate 
+php artisan migrate
 ```
-
-
-## Conclusione
-
-Hai installato con successo Laravel e tutti gli strumenti necessari per lo sviluppo su Linux. Buon coding!
